@@ -7,12 +7,11 @@ plugins {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-web:2.5.2")
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation(project(":crud-framework-core"))
     implementation("org.reflections:reflections:0.10.2")
     implementation("com.google.code.gson:gson")
     implementation("dev.krud:shapeshift")
-    implementation("dev.krud:spring-boot-starter-shapeshift")
     testImplementation(project(":crud-framework-test"))
 }
 

@@ -12,23 +12,23 @@ repositories {
 dependencies {
     implementation(platform("org.springframework.boot:spring-boot-dependencies:${Versions.SPRING_BOOT}"))
     // Kotlin
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
 
     // Misc
     api("org.jetbrains:annotations:23.0.0")
 
     // Test
-    testImplementation("org.junit.jupiter:junit-jupiter:5.8.2")
-    testImplementation("org.mockito.kotlin:mockito-kotlin:4.1.0")
-    testImplementation("io.strikt:strikt-core:0.31.0")
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
+    testImplementation("io.strikt:strikt-core:0.35.1")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 
     constraints {
         // KRUD
         implementation("dev.krud:shapeshift:${Versions.SHAPESHIFT}")
         implementation("dev.krud:spring-boot-starter-shapeshift:${Versions.SHAPESHIFT}")
-        implementation("dev.krud:spring-componentmap:${Versions.SPRING_COMPONENTMAP}")
 
         // Others
         implementation("com.google.code.gson:gson:${Versions.GSON}")

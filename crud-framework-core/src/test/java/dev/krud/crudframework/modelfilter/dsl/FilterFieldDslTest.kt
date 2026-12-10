@@ -45,7 +45,7 @@ class FilterFieldDslTest {
     fun `test Equal#String`() {
         val filterField = and<TestClazz> {
             TestClazz::testString Equal "value"
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testString",
@@ -60,7 +60,7 @@ class FilterFieldDslTest {
     fun `test EqualIgnoreCase#String`() {
         val filterField = and<TestClazz> {
             TestClazz::testString EqualIgnoreCase "value"
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testString",
@@ -75,7 +75,7 @@ class FilterFieldDslTest {
     fun `test Equal#Int`() {
         val filterField = and<TestClazz> {
             TestClazz::testInt Equal 1
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testInt",
@@ -90,7 +90,7 @@ class FilterFieldDslTest {
     fun `test Equal#Long`() {
         val filterField = and<TestClazz> {
             TestClazz::testLong Equal 1L
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testLong",
@@ -105,7 +105,7 @@ class FilterFieldDslTest {
     fun `test Equal#Double`() {
         val filterField = and<TestClazz> {
             TestClazz::testDouble Equal 1.0
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDouble",
@@ -120,7 +120,7 @@ class FilterFieldDslTest {
     fun `test Equal#Boolean`() {
         val filterField = and<TestClazz> {
             TestClazz::testBoolean Equal true
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testBoolean",
@@ -135,7 +135,7 @@ class FilterFieldDslTest {
     fun `test Equal#Date`() {
         val filterField = and<TestClazz> {
             TestClazz::testDate Equal Date(0)
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDate",
@@ -150,7 +150,7 @@ class FilterFieldDslTest {
     fun `test Equal#Enum`() {
         val filterField = and<TestClazz> {
             TestClazz::testEnum Equal TestEnum.One
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testEnum",
@@ -166,7 +166,7 @@ class FilterFieldDslTest {
     fun `test NotEqual#String`() {
         val filterField = and<TestClazz> {
             TestClazz::testString NotEqual "value"
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testString",
@@ -181,7 +181,7 @@ class FilterFieldDslTest {
     fun `test NotEqualIgnoreCase#String`() {
         val filterField = and<TestClazz> {
             TestClazz::testString NotEqualIgnoreCase "value"
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testString",
@@ -196,7 +196,7 @@ class FilterFieldDslTest {
     fun `test NotEqual#Int`() {
         val filterField = and<TestClazz> {
             TestClazz::testInt NotEqual 1
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testInt",
@@ -211,7 +211,7 @@ class FilterFieldDslTest {
     fun `test NotEqual#Long`() {
         val filterField = and<TestClazz> {
             TestClazz::testLong NotEqual 1L
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testLong",
@@ -226,7 +226,7 @@ class FilterFieldDslTest {
     fun `test NotEqual#Double`() {
         val filterField = and<TestClazz> {
             TestClazz::testDouble NotEqual 1.0
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDouble",
@@ -241,7 +241,7 @@ class FilterFieldDslTest {
     fun `test NotEqual#Boolean`() {
         val filterField = and<TestClazz> {
             TestClazz::testBoolean NotEqual true
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testBoolean",
@@ -256,7 +256,7 @@ class FilterFieldDslTest {
     fun `test NotEqual#Date`() {
         val filterField = and<TestClazz> {
             TestClazz::testDate NotEqual Date(0)
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDate",
@@ -271,7 +271,7 @@ class FilterFieldDslTest {
     fun `test NotEqual#Enum`() {
         val filterField = and<TestClazz> {
             TestClazz::testEnum NotEqual TestEnum.One
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testEnum",
@@ -287,7 +287,7 @@ class FilterFieldDslTest {
     fun `test Contains#String`() {
         val filterField = and<TestClazz> {
             TestClazz::testString Contains "value"
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testString",
@@ -302,7 +302,7 @@ class FilterFieldDslTest {
     fun `test GreaterThan#Int`() {
         val filterField = and<TestClazz> {
             TestClazz::testInt GreaterThan 1
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testInt",
@@ -317,7 +317,7 @@ class FilterFieldDslTest {
     fun `test GreaterThan#Long`() {
         val filterField = and<TestClazz> {
             TestClazz::testLong GreaterThan 1L
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testLong",
@@ -332,7 +332,7 @@ class FilterFieldDslTest {
     fun `test GreaterThan#Double`() {
         val filterField = and<TestClazz> {
             TestClazz::testDouble GreaterThan 1.0
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDouble",
@@ -347,7 +347,7 @@ class FilterFieldDslTest {
     fun `test GreaterThan#Date`() {
         val filterField = and<TestClazz> {
             TestClazz::testDate GreaterThan Date(0)
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDate",
@@ -362,7 +362,7 @@ class FilterFieldDslTest {
     fun `test GreaterOrEqual#Int`() {
         val filterField = and<TestClazz> {
             TestClazz::testInt GreaterOrEqual 1
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testInt",
@@ -377,7 +377,7 @@ class FilterFieldDslTest {
     fun `test GreaterOrEqual#Long`() {
         val filterField = and<TestClazz> {
             TestClazz::testLong GreaterOrEqual 1L
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testLong",
@@ -392,7 +392,7 @@ class FilterFieldDslTest {
     fun `test GreaterOrEqual#Double`() {
         val filterField = and<TestClazz> {
             TestClazz::testDouble GreaterOrEqual 1.0
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDouble",
@@ -407,7 +407,7 @@ class FilterFieldDslTest {
     fun `test GreaterOrEqual#Date`() {
         val filterField = and<TestClazz> {
             TestClazz::testDate GreaterOrEqual Date(0)
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDate",
@@ -422,7 +422,7 @@ class FilterFieldDslTest {
     fun `test LowerThan#Int`() {
         val filterField = and<TestClazz> {
             TestClazz::testInt LowerThan 1
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testInt",
@@ -437,7 +437,7 @@ class FilterFieldDslTest {
     fun `test LowerThan#Long`() {
         val filterField = and<TestClazz> {
             TestClazz::testLong LowerThan 1L
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testLong",
@@ -452,7 +452,7 @@ class FilterFieldDslTest {
     fun `test LowerThan#Double`() {
         val filterField = and<TestClazz> {
             TestClazz::testDouble LowerThan 1.0
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDouble",
@@ -467,7 +467,7 @@ class FilterFieldDslTest {
     fun `test LowerThan#Date`() {
         val filterField = and<TestClazz> {
             TestClazz::testDate LowerThan Date(0)
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDate",
@@ -482,7 +482,7 @@ class FilterFieldDslTest {
     fun `test LowerOrEqual#Int`() {
         val filterField = and<TestClazz> {
             TestClazz::testInt LowerOrEqual 1
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testInt",
@@ -497,7 +497,7 @@ class FilterFieldDslTest {
     fun `test LowerOrEqual#Long`() {
         val filterField = and<TestClazz> {
             TestClazz::testLong LowerOrEqual 1L
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testLong",
@@ -512,7 +512,7 @@ class FilterFieldDslTest {
     fun `test LowerOrEqual#Double`() {
         val filterField = and<TestClazz> {
             TestClazz::testDouble LowerOrEqual 1.0
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDouble",
@@ -527,7 +527,7 @@ class FilterFieldDslTest {
     fun `test LowerOrEqual#Date`() {
         val filterField = and<TestClazz> {
             TestClazz::testDate LowerOrEqual Date(0)
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDate",
@@ -542,7 +542,7 @@ class FilterFieldDslTest {
     fun `test Between#Int`() {
         val filterField = and<TestClazz> {
             TestClazz::testInt Between 1 And 2
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testInt",
@@ -557,7 +557,7 @@ class FilterFieldDslTest {
     fun `test Between#Long`() {
         val filterField = and<TestClazz> {
             TestClazz::testLong Between 1L And 2L
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testLong",
@@ -572,7 +572,7 @@ class FilterFieldDslTest {
     fun `test Between#Double`() {
         val filterField = and<TestClazz> {
             TestClazz::testDouble Between 1.0 And 2.0
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDouble",
@@ -587,7 +587,7 @@ class FilterFieldDslTest {
     fun `test Between#Date`() {
         val filterField = and<TestClazz> {
             TestClazz::testDate Between Date(0) And Date(1)
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testDate",
@@ -602,7 +602,7 @@ class FilterFieldDslTest {
     fun `test isNull`() {
         val filterField = and<TestClazz> {
             TestClazz::testString.isNull()
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testString",
@@ -617,7 +617,7 @@ class FilterFieldDslTest {
     fun `test isNotNull`() {
         val filterField = and<TestClazz> {
             TestClazz::testString.isNotNull()
-        }.children.first()
+        }.children!!.first()
 
         filterField.runAssertions(
             "testString",
@@ -634,7 +634,7 @@ class FilterFieldDslTest {
             TestClazz::testSubClazz.Sub {
                 TestSubClazz::testString Equal "value"
             }
-        }.children.first().children.first()
+        }.children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -653,7 +653,7 @@ class FilterFieldDslTest {
                     TestSubSubClazz::testString Equal "value"
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -672,7 +672,7 @@ class FilterFieldDslTest {
                     TestSubClazz::testString Equal "value"
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -693,7 +693,7 @@ class FilterFieldDslTest {
                     }
                 }
             }
-        }.children.first().children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -712,7 +712,7 @@ class FilterFieldDslTest {
                     TestSubClazz::testString Equal "value"
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -733,7 +733,7 @@ class FilterFieldDslTest {
                     }
                 }
             }
-        }.children.first().children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -752,7 +752,7 @@ class FilterFieldDslTest {
                     TestSubClazz::testString Equal "value"
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -773,7 +773,7 @@ class FilterFieldDslTest {
                     }
                 }
             }
-        }.children.first().children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -786,12 +786,12 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#SubFilterField`() {
-        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 this.add(fieldToAdd)
             }
-        }.children.first().children.first()
+        }.children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -804,14 +804,14 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#SubSubFilterField`() {
-        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 TestSubClazz::testSubSubClazz.Sub {
                     this.add(fieldToAdd)
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -824,14 +824,14 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#or#SubFilterField`() {
-        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 or {
                     this.add(fieldToAdd)
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -844,7 +844,7 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#or#SubSubFilterField`() {
-        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 TestSubClazz::testSubSubClazz.Sub {
@@ -853,7 +853,7 @@ class FilterFieldDslTest {
                     }
                 }
             }
-        }.children.first().children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -866,14 +866,14 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#and#SubFilterField`() {
-        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 and {
                     this.add(fieldToAdd)
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -886,7 +886,7 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#and#SubSubFilterField`() {
-        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 TestSubClazz::testSubSubClazz.Sub {
@@ -895,7 +895,7 @@ class FilterFieldDslTest {
                     }
                 }
             }
-        }.children.first().children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -908,14 +908,14 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#not#SubFilterField`() {
-        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 not {
                     this.add(fieldToAdd)
                 }
             }
-        }.children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz.testString",
@@ -928,7 +928,7 @@ class FilterFieldDslTest {
 
     @Test
     fun `test add#not#SubSubFilterField`() {
-        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children.first()
+        val fieldToAdd = and { TestSubSubClazz::testString Equal "value" }.children!!.first()
         val filterField = and<TestClazz> {
             TestClazz::testSubClazz.Sub {
                 TestSubClazz::testSubSubClazz.Sub {
@@ -937,7 +937,7 @@ class FilterFieldDslTest {
                     }
                 }
             }
-        }.children.first().children.first().children.first().children.first()
+        }.children!!.first().children!!.first().children!!.first().children!!.first()
 
         filterField.runAssertions(
             "testSubClazz/testSubSubClazz.testString",
@@ -959,7 +959,7 @@ class FilterFieldDslTest {
         expectThat(this.fieldName).isEqualTo(expectedFieldName)
         expectThat(this.operation).isEqualTo(expectedOperation)
         expectThat(this.dataType).isEqualTo(expectedDataType)
-        expectThat(this.values.size).isEqualTo(expectedValuesLength)
+        expectThat(this.values!!.size).isEqualTo(expectedValuesLength)
         expectThat(this.values).isEqualTo(expectedValues)
 
         if (expectedEnumType != null) {

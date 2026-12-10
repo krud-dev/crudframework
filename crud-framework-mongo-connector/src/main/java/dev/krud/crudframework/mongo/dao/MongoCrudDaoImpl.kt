@@ -10,7 +10,8 @@ class MongoCrudDaoImpl : CrudDao, AbstractMongoBaseDao() {
         val query = buildQuery(filter)
         setOrder(query, filter.orders)
         setBoundaries(query, filter.start?.toInt(), filter.limit?.toInt())
-        return mongoTemplate.find(query, clazz)
+        @Suppress("UNCHECKED_CAST")
+        return mongoTemplate.find(query, clazz as Class<Any>) as MutableList<Entity>
     }
 
     override fun <ID : Serializable?, Entity : BaseCrudEntity<ID>?, Filter : DynamicModelFilter?> indexCount(filter: Filter, clazz: Class<Entity>): Long {

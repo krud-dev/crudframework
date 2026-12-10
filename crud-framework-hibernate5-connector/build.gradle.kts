@@ -10,7 +10,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation(project(":crud-framework-core"))
     implementation("dev.krud:shapeshift")
-    implementation("dev.krud:spring-boot-starter-shapeshift")
 }
 
 description = "crud-framework-hibernate5-connector"

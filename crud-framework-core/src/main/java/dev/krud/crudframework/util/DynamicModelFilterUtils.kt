@@ -54,7 +54,7 @@ fun FilterField.filtersMatch(target: Any): Boolean {
     val actualValue: Any? = if (this.operation.junction) {
         null
     } else {
-        getPropertyValue(target, this.fieldName.replace("/", "."))
+        getPropertyValue(target, this.fieldName!!.replace("/", "."))
     }
     when (this.operation) {
         FilterFieldOperation.Equal -> {
@@ -121,13 +121,13 @@ fun FilterField.filtersMatch(target: Any): Boolean {
             return value.isNotEmpty()
         }
         FilterFieldOperation.And -> {
-            return children.all { it.filtersMatch(target) }
+            return children!!.all { it.filtersMatch(target) }
         }
         FilterFieldOperation.Or -> {
-            return children.any { it.filtersMatch(target) }
+            return children!!.any { it.filtersMatch(target) }
         }
         FilterFieldOperation.Not -> {
-            return children.none { it.filtersMatch(target) }
+            return children!!.none { it.filtersMatch(target) }
         }
         FilterFieldOperation.Noop -> return false
         null -> return false

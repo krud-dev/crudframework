@@ -1,11 +1,9 @@
-import org.jetbrains.dokka.gradle.DokkaTask
 import java.util.Base64
 
 plugins {
     `java-library`
     `maven-publish`
     signing
-    id("org.jetbrains.dokka") version "1.9.20"
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
 }
 
@@ -91,12 +89,6 @@ allprojects {
             }
         }
 
-        val javadocTask = tasks.named<Javadoc>("javadoc").get()
-
-        tasks.withType<DokkaTask> {
-            javadocTask.dependsOn(this)
-            outputDirectory.set(javadocTask.destinationDir)
-        }
         signing {
             val signingKey = signingKeyBase64?.let { decodeBase64(it) }
             useInMemoryPgpKeys(

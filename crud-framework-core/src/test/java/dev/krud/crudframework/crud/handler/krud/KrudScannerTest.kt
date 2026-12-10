@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.mock.mockito.MockBean
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.context.ApplicationContext
 import org.springframework.context.annotation.Import
 import org.springframework.test.context.junit.jupiter.SpringExtension
@@ -30,19 +30,19 @@ private class Entity : BaseCrudEntity<Int>() {
 @ExtendWith(SpringExtension::class)
 @Import(App::class)
 class KrudScannerTest {
-    @MockBean
+    @MockitoBean
     private lateinit var crudCreateHandler: CrudCreateHandler
 
-    @MockBean
+    @MockitoBean
     private lateinit var crudReadHandler: CrudReadHandler
 
-    @MockBean
+    @MockitoBean
     private lateinit var crudUpdateHandler: CrudUpdateHandler
 
-    @MockBean
+    @MockitoBean
     private lateinit var crudDeleteHandler: CrudDeleteHandler
 
-    @MockBean
+    @MockitoBean
     private lateinit var krudRegistry: KrudRegistry
 
     @Autowired

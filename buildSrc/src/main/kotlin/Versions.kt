@@ -1,9 +1,8 @@
 object Versions {
-    val SPRING_BOOT = "3.0.2"
+    val SPRING_BOOT = "4.2.0"
 
     // KRUD
-    val SHAPESHIFT = "0.9.0"
-    val SPRING_COMPONENTMAP = "0.2.0"
+    val SHAPESHIFT = "1.0.0"
 
     // Others
     val GSON = "2.10"

@@ -8,7 +8,7 @@ plugins {
 
 dependencies {
     implementation(project(":crud-framework-core"))
-    implementation("org.springframework.boot:spring-boot-autoconfigure:2.5.2")
+    implementation("org.springframework.boot:spring-boot-autoconfigure")
     implementation("dev.krud:shapeshift")
     implementation("dev.krud:spring-boot-starter-shapeshift")
 }

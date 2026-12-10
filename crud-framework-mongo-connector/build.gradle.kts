@@ -9,7 +9,6 @@ plugins {
 dependencies {
     implementation(project(":crud-framework-core"))
     implementation("dev.krud:shapeshift")
-    implementation("dev.krud:spring-boot-starter-shapeshift")
     implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
 }
 

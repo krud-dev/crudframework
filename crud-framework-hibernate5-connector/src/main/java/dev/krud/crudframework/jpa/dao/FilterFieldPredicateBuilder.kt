@@ -25,11 +25,11 @@ object FilterFieldPredicateBuilder {
     fun toPredicate(cb: CriteriaBuilder, filterField: FilterField, from: From<*, *>): Predicate = with(cb) {
         when (filterField.operation) {
             FilterFieldOperation.Equal -> {
-                equal(resolveExpression(from, filterField.fieldName), filterField.value1())
+                equal(resolveExpression(from, filterField.fieldName!!), filterField.value1())
             }
 
             FilterFieldOperation.EqualIgnoreCase -> {
-                val path = resolveExpression(from, filterField.fieldName) as Path<String>
+                val path = resolveExpression(from, filterField.fieldName!!) as Path<String>
                 equal(
                     lower(path),
                     filterField.value1()?.toString()?.lowercase()
@@ -37,11 +37,11 @@ object FilterFieldPredicateBuilder {
             }
 
             FilterFieldOperation.NotEqual -> {
-                notEqual(resolveExpression(from, filterField.fieldName), filterField.value1())
+                notEqual(resolveExpression(from, filterField.fieldName!!), filterField.value1())
             }
 
             FilterFieldOperation.NotEqualIgnoreCase -> {
-                val path = resolveExpression(from, filterField.fieldName) as Path<String>
+                val path = resolveExpression(from, filterField.fieldName!!) as Path<String>
                 notEqual(
                     lower(path),
                     filterField.value1()?.toString()?.lowercase()
@@ -49,51 +49,51 @@ object FilterFieldPredicateBuilder {
             }
 
             FilterFieldOperation.In -> {
-                `in`(resolveExpression(from, filterField.fieldName)).value(filterField.values.toList())
+                `in`(resolveExpression(from, filterField.fieldName!!)).value(filterField.values!!.toList())
             }
 
             FilterFieldOperation.NotIn -> {
-                not(`in`(resolveExpression(from, filterField.fieldName)).value(filterField.values.toList()))
+                not(`in`(resolveExpression(from, filterField.fieldName!!)).value(filterField.values!!.toList()))
             }
 
             FilterFieldOperation.GreaterThan -> {
                 greaterThan(
-                    resolveExpression(from, filterField.fieldName) as Expression<out Comparable<Any>>,
+                    resolveExpression(from, filterField.fieldName!!) as Expression<out Comparable<Any>>,
                     filterField.value1() as Comparable<Any>
                 )
             }
 
             FilterFieldOperation.GreaterEqual -> {
                 greaterThanOrEqualTo(
-                    resolveExpression(from, filterField.fieldName) as Expression<out Comparable<Any>>,
+                    resolveExpression(from, filterField.fieldName!!) as Expression<out Comparable<Any>>,
                     filterField.value1() as Comparable<Any>
                 )
             }
 
             FilterFieldOperation.LowerThan -> {
                 lessThan(
-                    resolveExpression(from, filterField.fieldName) as Expression<out Comparable<Any>>,
+                    resolveExpression(from, filterField.fieldName!!) as Expression<out Comparable<Any>>,
                     filterField.value1() as Comparable<Any>
                 )
             }
 
             FilterFieldOperation.LowerEqual -> {
                 lessThanOrEqualTo(
-                    resolveExpression(from, filterField.fieldName) as Expression<out Comparable<Any>>,
+                    resolveExpression(from, filterField.fieldName!!) as Expression<out Comparable<Any>>,
                     filterField.value1() as Comparable<Any>
                 )
             }
 
             FilterFieldOperation.Between -> {
                 between(
-                    resolveExpression(from, filterField.fieldName) as Expression<out Comparable<Any>>,
+                    resolveExpression(from, filterField.fieldName!!) as Expression<out Comparable<Any>>,
                     filterField.value1() as Comparable<Any>,
                     filterField.value2() as Comparable<Any>
                 )
             }
 
             FilterFieldOperation.Contains -> {
-                val path = resolveExpression(from, filterField.fieldName)
+                val path = resolveExpression(from, filterField.fieldName!!)
                 val attribute = (path as? Path<*>)?.model
                 if (attribute is PluralAttribute<*, *, *> && attribute.persistentAttributeType == Attribute.PersistentAttributeType.ELEMENT_COLLECTION) {
                     isMember(
@@ -116,31 +116,31 @@ object FilterFieldPredicateBuilder {
             }
 
             FilterFieldOperation.IsNull -> {
-                isNull(resolveExpression(from, filterField.fieldName))
+                isNull(resolveExpression(from, filterField.fieldName!!))
             }
 
             FilterFieldOperation.IsNotNull -> {
-                isNotNull(resolveExpression(from, filterField.fieldName))
+                isNotNull(resolveExpression(from, filterField.fieldName!!))
             }
 
             FilterFieldOperation.IsEmpty -> {
-                this.isEmpty(resolveExpression(from, filterField.fieldName) as Path<Collection<*>>)
+                this.isEmpty(resolveExpression(from, filterField.fieldName!!) as Path<Collection<*>>)
             }
 
             FilterFieldOperation.IsNotEmpty -> {
-                this.isNotEmpty(resolveExpression(from, filterField.fieldName) as Path<Collection<*>>)
+                this.isNotEmpty(resolveExpression(from, filterField.fieldName!!) as Path<Collection<*>>)
             }
 
             FilterFieldOperation.And -> {
-                and(*filterField.children.map { toPredicate(cb, it, from) }.toTypedArray())
+                and(*filterField.children!!.map { toPredicate(cb, it, from) }.toTypedArray())
             }
 
             FilterFieldOperation.Or -> {
-                or(*filterField.children.map { toPredicate(cb, it, from) }.toTypedArray())
+                or(*filterField.children!!.map { toPredicate(cb, it, from) }.toTypedArray())
             }
 
             FilterFieldOperation.Not -> {
-                not(toPredicate(cb, filterField.children.first(), from))
+                not(toPredicate(cb, filterField.children!!.first(), from))
             }
 
             FilterFieldOperation.Noop -> {
