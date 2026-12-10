@@ -1,9 +1,9 @@
 package dev.krud.crudframework.jpa.dao
 
-import com.nhaarman.mockitokotlin2.doReturn
-import com.nhaarman.mockitokotlin2.mock
-import com.nhaarman.mockitokotlin2.never
-import com.nhaarman.mockitokotlin2.verify
+import org.mockito.kotlin.doReturn
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.never
+import org.mockito.kotlin.verify
 import dev.krud.crudframework.modelfilter.FilterField
 import dev.krud.crudframework.modelfilter.enums.FilterFieldDataType
 import dev.krud.crudframework.modelfilter.enums.FilterFieldOperation

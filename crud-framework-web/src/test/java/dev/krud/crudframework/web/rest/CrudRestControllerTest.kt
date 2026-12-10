@@ -11,6 +11,7 @@ import dev.krud.crudframework.web.ro.ManyCrudResult
 import dev.krud.crudframework.web.ro.ResultRO
 import dev.krud.shapeshift.resolver.annotation.DefaultMappingTarget
 import dev.krud.shapeshift.resolver.annotation.MappedField
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.beans.factory.annotation.Autowired
@@ -48,6 +49,12 @@ class CrudRestControllerTest {
     class TestConfig {
         @Bean
         fun testCrudRestController() = TestCrudRestController()
+    }
+
+    /** The DAO is shared by every test in the context: start each one empty instead of relying on test order. */
+    @BeforeEach
+    fun clearEntities() {
+        testCrudDao.entities.clear()
     }
 
     @Test

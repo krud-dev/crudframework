@@ -20,7 +20,7 @@ dependencies {
 
     // Test
     testImplementation("org.junit.jupiter:junit-jupiter:5.8.2")
-    testImplementation("com.nhaarman.mockitokotlin2:mockito-kotlin:2.2.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:4.1.0")
     testImplementation("io.strikt:strikt-core:0.31.0")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 
