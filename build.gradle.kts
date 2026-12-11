@@ -63,7 +63,7 @@ allprojects {
                 pom {
                     name.set(project.name)
                     description.set("Spring-powered Crud Framework")
-                    url.set("https://github.com/krud-dev/crud-framework")
+                    url.set("https://github.com/krud-dev/crudframework")
                     licenses {
                         license {
                             name.set("MIT License")
@@ -81,9 +81,9 @@ allprojects {
                     }
 
                     scm {
-                        connection.set("scm:git:git://github.com/krud-dev/crud-framework.git")
-                        developerConnection.set("scm:git:ssh://git@github.com/krud-dev/crud-framework.git")
-                        url.set("https://github.com/krud-dev/crud-framework")
+                        connection.set("scm:git:git://github.com/krud-dev/crudframework.git")
+                        developerConnection.set("scm:git:ssh://git@github.com/krud-dev/crudframework.git")
+                        url.set("https://github.com/krud-dev/crudframework")
                     }
                 }
             }
